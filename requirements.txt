@@ -1,8 +1,9 @@
-Flask
-flask-cors
+fastapi
+uvicorn
 python-dotenv
 langchain
 langchain-google-genai
 langchain-community
 langchain-core
 chromadb
+requests

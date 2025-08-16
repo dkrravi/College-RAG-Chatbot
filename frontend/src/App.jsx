@@ -19,7 +19,7 @@ function App() {
     setIsLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/chat', {
+      const response = await axios.post('http://127.0.0.1:8000/api/chat', {
         query: inputText,
       });
 
@@ -34,7 +34,9 @@ function App() {
     }
   };
 
-  const tealColor = '#20c997';
+  const tealColor = '#2a6b96ff';
+  const bgColor = '#f8f9fa';
+  const fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
 
   return (
     <div 
@@ -49,49 +51,47 @@ function App() {
         position: 'fixed', 
         top: 0,
         left: 0,
-        fontFamily: 'Arial, sans-serif',
-        fontSize: '14px',                 
+        fontFamily: fontFamily,
+        fontSize: '15px',                 
       }}
     >
       <div 
         className="card shadow-lg" 
         style={{ 
-          width: '400px',
-          height: '500px',
-          background: 'rgba(255, 255, 255, 0.85)', 
-          borderRadius: '10px',
-          marginLeft: '-100px',
-          fontFamily: 'Arial, sans-serif',
-          fontSize: '14px',
+          width: '500px',
+          height: '550px',
+          background: 'rgba(255, 255, 255, 0.95)', 
+          borderRadius: '12px',
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
         <div 
           className="card-header text-center text-white" 
           style={{ 
             backgroundColor: tealColor,
-            fontSize: '16px',    
+            fontSize: '18px',    
             fontWeight: '600',
-            fontFamily: 'Arial, sans-serif',
+            borderTopLeftRadius: '12px',
+            borderTopRightRadius: '12px'
           }}
         >
-          <h3 style={{ margin: 0 }}>Studybot</h3>
+          NGPASC Assistant
         </div>
-        <div className="card-body overflow-auto" style={{ height: 'calc(100% - 120px)', fontSize: '14px' }}>
+
+        <div className="card-body overflow-auto" style={{ flex: 1, padding: '12px' }}>
           <div className="d-flex flex-column">
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`p-2 my-2 rounded ${
-                  message.sender === 'user'
-                    ? 'text-white align-self-end text-end'
-                    : 'bg-light text-dark align-self-start text-justify'
-                }`}
+                className={`p-2 my-2 rounded ${message.sender === 'user' ? 'text-white align-self-end text-end' : 'bg-light text-dark align-self-start'}`}
                 style={{
-                  maxWidth: '75%',
+                  maxWidth: '80%',
                   textAlign: message.sender === 'user' ? 'right' : 'justify',
-                  backgroundColor: message.sender === 'user' ? tealColor : undefined,
-                  fontFamily: 'Arial, sans-serif',
-                  fontSize: '14px',
+                  backgroundColor: message.sender === 'user' ? tealColor : bgColor,
+                  borderRadius: '10px',
+                  wordBreak: 'break-word',
+                  fontSize: '15px'
                 }}
               >
                 {message.text}
@@ -99,15 +99,16 @@ function App() {
             ))}
             {isLoading && (
               <div
-                className="p-2 my-2 rounded bg-light text-muted align-self-start text-start"
-                style={{ maxWidth: '85%', textAlign: 'left', fontFamily: 'Arial, sans-serif', fontSize: '14px' }}
+                className="p-2 my-2 rounded bg-light text-muted align-self-start"
+                style={{ maxWidth: '85%' }}
               >
                 Typing...
               </div>
             )}
           </div>
         </div>
-        <div className="card-footer d-flex" style={{ fontFamily: 'Arial, sans-serif', fontSize: '14px' }}>
+
+        <div className="card-footer d-flex" style={{ padding: '12px', backgroundColor: '#ffffff' }}>
           <input
             type="text"
             className="form-control me-2"
@@ -115,12 +116,12 @@ function App() {
             onChange={handleInputChange}
             onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
             placeholder="Type your message..."
-            style={{ fontFamily: 'Arial, sans-serif', fontSize: '14px' }}
+            style={{ fontFamily: fontFamily, fontSize: '15px' }}
           />
           <button 
             onClick={handleSendMessage} 
             className="btn"
-            style={{ backgroundColor: tealColor, color: 'white', fontSize: '14px', fontFamily: 'Arial, sans-serif' }}
+            style={{ backgroundColor: tealColor, color: 'white', fontWeight: '500' }}
           >
             Send
           </button>
